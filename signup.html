@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O2lytics - Sign Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #16213e 0%, #0f3460 50%, #0066cc 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .left-section {
+            flex: 1;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            position: relative;
+        }
+
+        .logo {
+            position: absolute;
+            top: 40px;
+            left: 60px;
+            font-size: 26px;
+            font-weight: 300;
+            color: #e8e8e8;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-container {
+            text-align: center;
+            position: relative;
+        }
+
+        .cloud-logo {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .cloud-shape {
+            width: 400px;
+            height: 150px;
+            background: linear-gradient(135deg, #5a8fc4 0%, #7fa3d1 100%);
+            border-radius: 100px;
+            position: relative;
+            animation: floatCloud 3s ease-in-out infinite;
+            box-shadow: 0 20px 60px rgba(90, 143, 196, 0.4);
+        }
+
+        @keyframes floatCloud {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        .cloud-shape::before {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #5a8fc4 0%, #7fa3d1 100%);
+            border-radius: 50%;
+            top: -40px;
+            left: 60px;
+        }
+
+        .cloud-shape::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #5a8fc4 0%, #7fa3d1 100%);
+            border-radius: 50%;
+            top: -50px;
+            right: 80px;
+        }
+
+        .brand-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 72px;
+            font-weight: 300;
+            letter-spacing: 15px;
+            color: #000;
+            z-index: 10;
+        }
+
+        .tagline {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .brand-quote {
+            font-size: 18px;
+            color: #666;
+            font-weight: 300;
+        }
+
+        .right-section {
+            flex: 1;
+            background: transparent;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 300;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .form-container {
+            background: #999;
+            padding: 50px 40px;
+            border-radius: 8px;
+            max-width: 450px;
+        }
+
+        .form-container h2 {
+            font-size: 32px;
+            font-weight: 300;
+            color: #000;
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 16px 20px;
+            border: none;
+            background: #fff;
+            font-size: 16px;
+            outline: none;
+            border-radius: 12px;
+            transition: all 0.3s;
+            color: #1a1a2e;
+            font-weight: 300;
+        }
+
+        .input-group input:focus {
+            box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.3);
+            background: #fff;
+        }
+
+        .input-group select {
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: #6b7280;
+            border: none;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 300;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            border-radius: 12px;
+            color: #fff;
+            width: 100%;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(107, 114, 128, 0.4);
+            background: #4b5563;
+        }
+
+        .login-link {
+            margin-top: 20px;
+            text-align: center;
+            color: #1a1a2e;
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .login-link a {
+            color: #1a1a2e;
+            text-decoration: underline;
+            font-weight: 300;
+        }
+
+        .password-requirements {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        .password-requirements ul li {
+            margin: 5px 0;
+            transition: color 0.3s;
+            color: #1a1a2e;
+            font-weight: 300;
+        }
+
+        .password-requirements ul li.valid {
+            color: #059669 !important;
+            font-weight: 400;
+        }
+
+        .password-requirements p {
+            color: #1a1a2e !important;
+            font-weight: 300;
+        }
+
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #4CAF50;
+            color: white;
+            padding: 30px 50px;
+            border-radius: 10px;
+            font-size: 24px;
+            font-weight: 300;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .error-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #dc2626;
+            color: white;
+            padding: 30px 50px;
+            border-radius: 10px;
+            font-size: 24px;
+            font-weight: 300;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-section, .right-section {
+                padding: 40px;
+            }
+
+            .cloud-shape {
+                width: 300px;
+                height: 120px;
+            }
+
+            .brand-text {
+                font-size: 48px;
+                letter-spacing: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">
+            <div class="logo">cinqhub logo</div>
+            <div class="brand-container">
+                <div class="cloud-logo">
+                    <div class="cloud-shape"></div>
+                    <div class="brand-text">o2lytics</div>
+                </div>
+                <p class="tagline">cloud floating around in randomness</p>
+                <p class="brand-quote">brand quote</p>
+            </div>
+        </div>
+
+        <div class="right-section">
+            <div class="header">
+                <h1>sign up today to protect your lungs from the invisible threat within</h1>
+            </div>
+            <div class="form-container">
+                <h2>sign up</h2>
+                <form id="signupForm">
+                    <div class="input-group">
+                        <input type="text" id="name" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="age" placeholder="Age" min="1" max="120" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Password" minlength="8" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="confirmPassword" placeholder="Confirm Password" minlength="8" required>
+                    </div>
+                    <div class="password-requirements">
+                        <p style="font-size: 12px; color: #000; margin-bottom: 5px;">Password must contain:</p>
+                        <ul style="font-size: 11px; color: #000; list-style: none; padding-left: 0;">
+                            <li id="length">• At least 8 characters</li>
+                            <li id="uppercase">• One uppercase letter</li>
+                            <li id="lowercase">• One lowercase letter</li>
+                            <li id="number">• One number</li>
+                            <li id="special">• One special character (!@#$%^&*)</li>
+                        </ul>
+                    </div>
+                    <button type="submit" class="submit-btn">sign up</button>
+                </form>
+                <div class="login-link">
+                    already have an account? <a href="login.html">log in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        ✓ Sign up successful! Redirecting to login...
+    </div>
+
+    <div class="error-message" id="errorMessage">
+        ✗ Account already exists with this email!
+    </div>
+
+    <script>
+        // Initialize storage namespace
+        if (!window.o2lyticsAccounts) {
+            window.o2lyticsAccounts = {};
+        }
+
+        const form = document.getElementById('signupForm');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        
+        // Password validation requirements
+        const requirements = {
+            length: /.{8,}/,
+            uppercase: /[A-Z]/,
+            lowercase: /[a-z]/,
+            number: /[0-9]/,
+            special: /[!@#$%^&*]/
+        };
+        
+        // Check if email already exists
+        function emailExists(email) {
+            // Check in-memory storage
+            if (window.o2lyticsAccounts[email]) {
+                return true;
+            }
+            
+            // Check localStorage
+            if (typeof(Storage) !== "undefined") {
+                try {
+                    const storedData = localStorage.getItem('user_' + email);
+                    if (storedData) {
+                        return true;
+                    }
+                } catch (e) {
+                    console.log('Error reading from localStorage');
+                }
+            }
+            
+            return false;
+        }
+        
+        // Real-time password validation
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            
+            for (let requirement in requirements) {
+                const element = document.getElementById(requirement);
+                if (requirements[requirement].test(password)) {
+                    element.classList.add('valid');
+                } else {
+                    element.classList.remove('valid');
+                }
+            }
+        });
+        
+        // Form submission with validation and duplicate check
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const age = parseInt(document.getElementById('age').value);
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            
+            console.log('Form submitted with:', { name, email, age });
+            
+            // Check for duplicate email FIRST
+            if (emailExists(email)) {
+                const errorMsg = document.getElementById('errorMessage');
+                errorMsg.classList.add('show');
+                setTimeout(function() {
+                    errorMsg.classList.remove('show');
+                }, 3000);
+                return;
+            }
+            
+            // Name validation
+            if (name.length < 2) {
+                alert('Please enter a valid name (at least 2 characters)');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            // Age validation
+            if (isNaN(age) || age < 13) {
+                alert('You must be at least 13 years old to sign up');
+                return;
+            }
+            if (age > 120) {
+                alert('Please enter a valid age');
+                return;
+            }
+            
+            // Password strength validation
+            let passwordValid = true;
+            
+            for (let requirement in requirements) {
+                if (!requirements[requirement].test(password)) {
+                    passwordValid = false;
+                }
+            }
+            
+            if (!passwordValid) {
+                alert('Password does not meet all requirements. Please check:\n• At least 8 characters\n• One uppercase letter\n• One lowercase letter\n• One number\n• One special character (!@#$%^&*)');
+                return;
+            }
+            
+            // Password match validation
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            // All validations passed - Create account
+            console.log('Sign up successful!');
+            
+            const userData = {
+                name: name,
+                email: email,
+                age: age,
+                password: password,
+                signupDate: new Date().toISOString()
+            };
+            
+            // Store in multiple places for reliability
+            // 1. In-memory storage
+            window.o2lyticsAccounts[email] = userData;
+            
+            // 2. localStorage
+            if (typeof(Storage) !== "undefined") {
+                try {
+                    localStorage.setItem('user_' + email, JSON.stringify(userData));
+                    console.log('User saved to localStorage');
+                } catch (e) {
+                    console.log('Error saving to localStorage:', e);
+                }
+            }
+            
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            
+            // Redirect to login page after 2 seconds
+            setTimeout(function() {
+                window.location.href = 'login.html';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O2lytics</title>
+    <link rel="icon" type="image/png" href="o2lytics.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: white;
+            color: black;
+        }
+
+        /* Fixed Navigation Bar */
+        .fixed-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #808080;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            border-bottom: 1px solid #6b7280;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 20px;
+        }
+
+        .logo-text sub {
+            font-size: 14px;
+        }
+
+        .nav-center {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-link {
+            color: black;
+            text-decoration: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: #6b7280;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* Section Styles */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: white;
+            padding-top: 80px;
+        }
+
+        /* Buttons */
+        button {
+            padding: 8px 32px;
+            border: 1px solid white;
+            background: transparent;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .demo-btn {
+            padding: 8px 48px;
+            border: 1px solid black;
+            background: white;
+            color: black;
+        }
+
+        .demo-btn:hover {
+            background: #f3f4f6;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 32px;
+        }
+
+        /* Hero Title */
+        .hero-title {
+            font-size: 8rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: black;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cloud-note {
+            font-size: 14px;
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 48px;
+            font-style: italic;
+        }
+
+        .tagline {
+            font-size: 20px;
+            color: black;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* Cloud Animation */
+        .cloud-animation {
+            position: fixed;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            opacity: 0.8;
+            transition: transform 0.1s ease-out;
+            pointer-events: none;
+        }
+
+        .cloud-animation svg {
+            filter: blur(3px);
+        }
+
+        /* Section 2: Why */
+        .why-title {
+            font-size: 7rem;
+            font-weight: 300;
+            color: black;
+            margin-bottom: 80px;
+        }
+
+        .why-content {
+            max-width: 800px;
+        }
+
+        .why-content p {
+            font-size: 18px;
+            color: black;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .why-content em {
+            font-style: italic;
+            color: #374151;
+        }
+
+        .quote {
+            position: absolute;
+            bottom: 80px;
+            left: 32px;
+            font-size: 16px;
+            color: black;
+            line-height: 1.5;
+        }
+
+        /* Section 3: Preferences */
+        .preferences-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: black;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .preferences-subtitle {
+            font-size: 20px;
+            color: black;
+            margin-bottom: 64px;
+            text-align: center;
+        }
+
+        .preferences-container {
+            width: 100%;
+            max-width: 896px;
+        }
+
+        .preference-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .preference-info {
+            flex: 1;
+        }
+
+        .preference-title {
+            font-size: 18px;
+            color: black;
+            margin-bottom: 8px;
+        }
+
+        .preference-note {
+            font-size: 14px;
+            color: #6b7280;
+            display: inline;
+            margin-left: 8px;
+        }
+
+        .preference-desc {
+            font-size: 16px;
+            color: #374151;
+        }
+
+        /* Toggle Switch */
+        .toggle {
+            position: relative;
+            display: inline-flex;
+            height: 32px;
+            width: 64px;
+            align-items: center;
+            border-radius: 9999px;
+            border: 1px solid #9ca3af;
+            background: #d1d5db;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle.active {
+            background: #3b82f6;
+        }
+
+        .toggle-pill {
+            display: inline-block;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #d1d5db;
+            transform: translateX(4px);
+            transition: transform 0.3s;
+        }
+
+        .toggle.active .toggle-pill {
+            transform: translateX(36px);
+        }
+
+        /* Pairing Screen */
+        .pairing-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .pairing-screen.show {
+            display: flex;
+        }
+
+        .pairing-modal {
+            background: white;
+            border: 2px solid black;
+            padding: 48px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .pairing-title {
+            font-size: 24px;
+            font-weight: 500;
+            color: black;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .device-list {
+            margin-bottom: 32px;
+        }
+
+        .device-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border: 1px solid #d1d5db;
+            margin-bottom: 12px;
+            background: #f9fafb;
+        }
+
+        .device-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .device-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: black;
+        }
+
+        .device-id {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .pair-btn {
+            padding: 8px 24px;
+            border: 1px solid black;
+            background: black;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .pair-btn:hover {
+            background: #374151;
+        }
+
+        .close-pairing {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            background: white;
+            color: black;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .close-pairing:hover {
+            background: #f3f4f6;
+        }
+
+        /* Section 4: Dashboard */
+        .dashboard {
+            padding: 32px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            padding-bottom: 12px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .dashboard-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: black;
+            margin-bottom: 32px;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            flex: 1;
+        }
+
+        .dashboard-card {
+            background: white;
+            border: 1px solid black;
+            padding: 16px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            color: black;
+            margin-bottom: 8px;
+        }
+
+        .aqi-card {
+            grid-column: span 1;
+            grid-row: span 2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .graph-card {
+            grid-column: span 2;
+        }
+
+        .graph-placeholder {
+            height: 96px;
+            border: 1px solid #d1d5db;
+            margin-top: 8px;
+        }
+
+        .suggestion-card {
+            grid-column: span 2;
+        }
+
+        .cigarette-text {
+            font-size: 14px;
+            color: black;
+            margin-top: 24px;
+        }
+
+        .status-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+
+            .why-title {
+                font-size: 4rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .aqi-card,
+            .graph-card,
+            .suggestion-card {
+                grid-column: span 1;
+            }
+
+            .nav-center {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Navigation Bar -->
+    <nav class="fixed-nav">
+        <div class="nav-left">
+            <span class="logo-text">cinqhub</span>
+        </div>
+        <div class="nav-center">
+            <span class="logo-text">o<sub>2</sub>lytics</span>
+        </div>
+        <div class="nav-right">
+            <button onclick="window.location.href='LogIn.html'">log in</button>
+            <button onclick="window.location.href='signup.html'">sign up</button>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <section id="hero">
+        <div class="main-content">
+            <div class="cloud-animation" id="pollutedCloud">
+                <svg width="600" height="250" viewBox="0 0 600 250">
+                    <!-- Dark smokey polluted cloud with irregular shapes - BIGGER -->
+                    <ellipse cx="120" cy="125" rx="110" ry="75" fill="#4a4a4a" opacity="0.9"/>
+                    <ellipse cx="240" cy="100" rx="135" ry="85" fill="#3a3a3a" opacity="0.85"/>
+                    <ellipse cx="360" cy="120" rx="120" ry="73" fill="#505050" opacity="0.9"/>
+                    <ellipse cx="460" cy="135" rx="105" ry="68" fill="#454545" opacity="0.88"/>
+                    
+                    <!-- Additional wispy smoke elements -->
+                    <ellipse cx="180" cy="85" rx="95" ry="55" fill="#5a5a5a" opacity="0.7"/>
+                    <ellipse cx="300" cy="150" rx="100" ry="60" fill="#3d3d3d" opacity="0.75"/>
+                    <ellipse cx="420" cy="95" rx="85" ry="48" fill="#4d4d4d" opacity="0.7"/>
+                    
+                    <!-- Darker pollutant pockets -->
+                    <ellipse cx="220" cy="120" rx="60" ry="37" fill="#2a2a2a" opacity="0.6"/>
+                    <ellipse cx="380" cy="125" rx="68" ry="42" fill="#2d2d2d" opacity="0.65"/>
+                </svg>
+            </div>
+
+            <h1 class="hero-title">o2lytics</h1>
+            
+            <div class="cloud-note">
+                (O2 Analytics)
+            </div>
+
+            <p class="tagline">we dont fix pollution we reduce exposure</p>
+            
+            <div class="hero-buttons">
+                <button class="demo-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+                <a href="#why" id="exploreBtn"><button class="demo-btn">Explore More</button></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Why -->
+    <section id="why">
+        <div class="main-content">
+            <h2 class="why-title">why?</h2>
+            
+            <div class="why-content">
+                <p>Every air-quality app spits out the same colorless AQI number and calls it a day. None of them answer the only question that matters in real life:</p>
+                <p><em>"Can I step outside right now, or should I wait ten minutes?"</em></p>
+                <p>That's why we built O₂Lytics.</p>
+                <p>Because exposure isn't about yearly averages—it's about the exact moments you inhale. Those spikes that last 10-30 minutes can do more damage than an entire "moderate" day, but every existing tool averages them away.</p>
+                <p>We don't.</p>
+                <p>We track the micro-fluctuations in real time, predict the next dangerous plume, and tell you—clearly—when to go, when to wait, when to open the window, when to mask up.</p>
+                <p>If we can help you dodge the worst 10 minutes of air in your day, we're not just delivering data. We're handing you back control over what you breathe.</p>
+                <p><strong>Smarter timing. Healthier lungs. Micro decisions for macro health.</strong></p>
+                <p><strong>O₂Lytics. Breathe on your terms.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Preferences -->
+    <section id="preferences">
+        <div class="main-content">
+            <h2 class="preferences-title">thank you for choosing o2lytics,</h2>
+            <p class="preferences-subtitle">choose your preferences.</p>
+            
+            <div class="preferences-container">
+                <div class="preference-item">
+                    <div class="preference-info">
+                        <div class="preference-title">
+                            sensitive mode :
+                            <span class="preference-note">(toggle off/on pill)</span>
+                        </div>
+                        <p class="preference-desc">Stricter alerts if you are sensitive to pollution</p>
+                    </div>
+                    <div class="toggle" id="sensitiveToggle">
+                        <span class="toggle-pill"></span>
+                    </div>
+                </div>
+
+                <div class="preference-item">
+                    <div class="preference-info">
+                        <div class="preference-title">
+                            indoor sensor mode:
+                            <span class="preference-note">(toggle off/on)</span>
+                        </div>
+                        <p class="preference-desc">If toggled ON quick pairing screen later.</p>
+                    </div>
+                    <div class="toggle" id="indoorToggle">
+                        <span class="toggle-pill"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pairing-screen" id="pairingScreen">
+                <div class="pairing-modal">
+                    <h3 class="pairing-title">Pair Indoor Sensor</h3>
+                    
+                    <div class="device-list">
+                        <div class="device-item">
+                            <div class="device-info">
+                                <span class="device-name">O2lytics Sensor Pro</span>
+                                <span class="device-id">ID: OX-2847-A3</span>
+                            </div>
+                            <button class="pair-btn">Pair</button>
+                        </div>
+                        
+                        <div class="device-item">
+                            <div class="device-info">
+                                <span class="device-name">AirQuality Monitor X</span>
+                                <span class="device-id">ID: AQ-9124-B7</span>
+                            </div>
+                            <button class="pair-btn">Pair</button>
+                        </div>
+                        
+                        <div class="device-item">
+                            <div class="device-info">
+                                <span class="device-name">Smart Air Sensor</span>
+                                <span class="device-id">ID: SA-5603-C2</span>
+                            </div>
+                            <button class="pair-btn">Pair</button>
+                        </div>
+                    </div>
+                    
+                    <button class="close-pairing" id="closePairing">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Dashboard -->
+    <section id="dashboard" class="dashboard" style="display: none;">
+        <div class="dashboard-header">
+            <div class="header-left">
+                <div>your location</div>
+            </div>
+            <div class="header-right">
+                <span>settings and customization icon</span>
+            </div>
+        </div>
+
+        <h2 class="dashboard-title">welcome, user.</h2>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card aqi-card">
+                <div class="card-title">aqi</div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-title">details</div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-title">details</div>
+            </div>
+
+            <div class="dashboard-card graph-card">
+                <div class="card-title">graph</div>
+                <div class="graph-placeholder"></div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-title">!trend/anomaly alert</div>
+            </div>
+
+            <div class="dashboard-card status-card">
+                <div class="card-title">status</div>
+            </div>
+
+            <div class="dashboard-card suggestion-card">
+                <div class="card-title">suggestion</div>
+                <div class="cigarette-text">
+                    Your last hour = 0.4 cigarettes worth of AQI exposure
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Scroll-based cloud animation
+        const cloud = document.getElementById('pollutedCloud');
+        
+        window.addEventListener('scroll', function() {
+            const scrollProgress = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const whySection = document.getElementById('why');
+            const whyTitle = whySection.querySelector('.why-title');
+            
+            // Get the position of the "why?" title
+            const whySectionTop = whySection.offsetTop;
+            const whyTitleOffsetTop = whyTitle.offsetTop;
+            const whyTitleAbsoluteTop = whySectionTop + whyTitleOffsetTop;
+            
+            // End position: perfectly behind the "why?" title (center of title)
+            const whyTitleHeight = whyTitle.offsetHeight;
+            const cloudTargetAbsolutePosition = whyTitleAbsoluteTop + (whyTitleHeight / 2);
+            
+            // Calculate where the cloud should stop scrolling
+            // We want: cloudTargetAbsolutePosition = scrollProgress + (45vh + movement)
+            // So: movement_max = cloudTargetAbsolutePosition - scrollProgress - 45vh
+            
+            const cloudStartViewportPosition = windowHeight * 0.45;
+            
+            // Maximum movement the cloud can make from its starting position
+            const maxMovement = cloudTargetAbsolutePosition - cloudStartViewportPosition - scrollProgress;
+            
+            // If maxMovement is <= 0, cloud has reached or passed target
+            if (maxMovement <= 0) {
+                // Lock at target
+                const lockOffset = cloudTargetAbsolutePosition - scrollProgress - cloudStartViewportPosition;
+                const lockTranslateY = (lockOffset / windowHeight) * 100;
+                
+                cloud.style.position = 'fixed';
+                cloud.style.left = '50%';
+                cloud.style.top = '45%';
+                cloud.style.opacity = 0.8;
+                cloud.style.transform = `translate(-50%, calc(-50% + ${lockTranslateY}vh)) scale(0.5)`;
+                return;
+            }
+            
+            // Normal animation
+            const totalDistance = cloudTargetAbsolutePosition - cloudStartViewportPosition;
+            const maxScroll = totalDistance * 3.5;
+            
+            let progress = Math.min(scrollProgress / maxScroll, 1);
+            const easeProgress = 1 - Math.pow(1 - progress, 3);
+            const scale = 1 - (easeProgress * 0.5);
+            
+            // Calculate movement but ensure it doesn't exceed maxMovement
+            let moveDistance = totalDistance * easeProgress;
+            moveDistance = Math.min(moveDistance, maxMovement);
+            
+            cloud.style.position = 'fixed';
+            cloud.style.left = '50%';
+            cloud.style.top = '45%';
+            cloud.style.opacity = 0.8;
+            
+            const translateY = (moveDistance / windowHeight) * 100;
+            cloud.style.transform = `translate(-50%, calc(-50% + ${translateY}vh)) scale(${scale})`;
+        });
+
+        // Smooth scroll for Explore More button
+        document.getElementById('exploreBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const whySection = document.getElementById('why');
+            const start = window.pageYOffset;
+            const end = whySection.offsetTop;
+            const distance = end - start;
+            const duration = 2500; // 2.5 seconds for smooth slow scroll
+            let startTime = null;
+
+            function animation(currentTime) {
+                if (startTime === null) startTime = currentTime;
+                const timeElapsed = currentTime - startTime;
+                const progress = Math.min(timeElapsed / duration, 1);
+                
+                // Ease in-out function for smoother animation
+                const ease = progress < 0.5
+                    ? 2 * progress * progress
+                    : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+                
+                window.scrollTo(0, start + distance * ease);
+                
+                if (timeElapsed < duration) {
+                    requestAnimationFrame(animation);
+                }
+            }
+            
+            requestAnimationFrame(animation);
+        });
+
+        // Toggle functionality
+        const sensitiveToggle = document.getElementById('sensitiveToggle');
+        const indoorToggle = document.getElementById('indoorToggle');
+        const pairingScreen = document.getElementById('pairingScreen');
+
+        sensitiveToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            
+            // If turning this on, turn off indoor toggle
+            if (this.classList.contains('active')) {
+                indoorToggle.classList.remove('active');
+            }
+        });
+
+        indoorToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            
+            // If turning this on, turn off sensitive toggle
+            if (this.classList.contains('active')) {
+                sensitiveToggle.classList.remove('active');
+                pairingScreen.classList.add('show');
+            }
+        });
+
+        // Close pairing modal and turn off indoor toggle
+        document.getElementById('closePairing').addEventListener('click', function() {
+            pairingScreen.classList.remove('show');
+            indoorToggle.classList.remove('active');
+        });
+
+        // Close modal when clicking outside and turn off indoor toggle
+        pairingScreen.addEventListener('click', function(e) {
+            if (e.target === pairingScreen) {
+                pairingScreen.classList.remove('show');
+                indoorToggle.classList.remove('active');
+            }
+        });
+
+        // Pair button functionality
+        document.querySelectorAll('.pair-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Device paired successfully!');
+                pairingScreen.classList.remove('show');
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
